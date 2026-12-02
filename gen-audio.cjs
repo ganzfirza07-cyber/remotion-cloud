@@ -1,4 +1,6 @@
 const fs = require('fs');
+fs.mkdirSync('public', { recursive: true });
+
 const sampleRate = 44100;
 const duration = 15;
 const numSamples = sampleRate * duration;

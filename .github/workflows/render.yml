@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --legacy-peer-deps
-      - run: node gen-audio.js
+      - run: node gen-audio.cjs
       - run: npx remotion render src/index.ts MainVideo out/test-15s-sound.mp4 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=4
       - uses: actions/upload-artifact@v4
         with:
