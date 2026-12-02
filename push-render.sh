@@ -9,8 +9,9 @@ echo "✅ Kode terkirim! Link pantau render:"
 echo "👉 $REPO_URL/actions"
 echo ""
 
-sleep 3
-echo "⏳ Menunggu server GitHub selesai merender..."
-gh run watch --exit-status && \
-gh run download -n hasil-render-mp4 -D /sdcard/Download/ && \
-echo "🎉 Selesai! Cek file video.mp4 di folder Download HP kamu."
+sleep 4
+RUN_ID=$(gh run list -L 1 --json databaseId -q '.[0].databaseId')
+echo "⏳ Memantau render otomatis (ID: $RUN_ID)..."
+gh run watch "$RUN_ID" --exit-status && \
+gh run download "$RUN_ID" -n hasil-render-mp4 -D /sdcard/Download/ && \
+echo "🎉 Selesai! Video tersimpan di /sdcard/Download/video.mp4"
