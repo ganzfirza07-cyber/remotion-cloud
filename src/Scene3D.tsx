@@ -61,11 +61,11 @@ export const Scene3D: React.FC = () => {
         </group>
 
         <mesh rotation={[Math.PI / 3 + frame * 0.018, frame * 0.012, 0]}>
-          <torusGeometry args={[2.1, 0.035, 16, 96]} />
+          <torusGeometry args={[2.1, 0.035, 8, 36]} />
           <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={1.2} />
         </mesh>
         <mesh rotation={[-Math.PI / 4, frame * 0.016, frame * 0.01]}>
-          <torusGeometry args={[2.55, 0.025, 16, 96]} />
+          <torusGeometry args={[2.55, 0.025, 8, 36]} />
           <meshStandardMaterial color="#c084fc" emissive="#a855f7" emissiveIntensity={1.1} />
         </mesh>
 
