@@ -1,4 +1,4 @@
-name: Render Remotion 3D 15s
+name: Fast Render 15s + Sound
 on:
   push:
     branches: [ main ]
@@ -11,10 +11,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
       - run: npm install --legacy-peer-deps
-      - run: npx remotion render src/index.ts MainVideo out/video-karakter-15s.mp4 --codec=h264 --gl=swangle --concurrency=4
+      - run: node gen-audio.js
+      - run: npx remotion render src/index.ts MainVideo out/test-15s-sound.mp4 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=4
       - uses: actions/upload-artifact@v4
         with:
-          name: hasil-karakter-15s
-          path: out/video-karakter-15s.mp4
+          name: hasil-15s-sound
+          path: out/test-15s-sound.mp4
           retention-days: 7
