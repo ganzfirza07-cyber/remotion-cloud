@@ -11,7 +11,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
       - run: npm install --legacy-peer-deps
       - run: node gen-audio.js
       - run: npx remotion render src/index.ts MainVideo out/test-15s-sound.mp4 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=4
