@@ -2,6 +2,7 @@
   "name": "remotion-cloud",
   "version": "1.0.0",
   "dependencies": {
+    "@react-three/fiber": "8.17.10",
     "@remotion/cli": "4.0.242",
     "@remotion/three": "4.0.242",
     "@types/react": "18.3.12",
