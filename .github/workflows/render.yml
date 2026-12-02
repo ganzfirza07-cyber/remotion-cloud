@@ -1,8 +1,10 @@
-name: Fast Render 15s + Sound
+name: Render TARKAM 3D MU vs Yakult
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -11,11 +13,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: pip install edge-tts
       - run: npm install --legacy-peer-deps
-      - run: node gen-audio.cjs
-      - run: npx remotion render src/index.ts MainVideo out/test-15s-sound.mp4 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hasil-15s-sound
-          path: out/test-15s-sound.mp4
-          retention-days: 7
+      - run: node make-sfx.cjs && python3 build-audio.py
+      - run: ffmpeg -y -i public/voice.mp3 -i public/sfx.wav -filter_complex "[0:a]volume=1.45[v];[1:a]volume=0.45[b];[v][b]amix=inputs=2:duration=longest[a]" -map "[a]" -c:a libmp3lame -q:a 2 public/final-mix.mp3
+      - run: npx remotion render src/index.ts MainVideo out/tarkam-mu-vs-yakult.mp4 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=4
+      - name: Upload to GitHub Release (Anti 503 Limit)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete tarkam-latest -y || true
+          gh release create tarkam-latest out/tarkam-mu-vs-yakult.mp4 --title "TARKAM 3D MU vs 11 Yakult" --notes "Ready for TikTok"
