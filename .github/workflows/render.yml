@@ -1,30 +1,19 @@
-name: Render Remotion Video
-
+name: Render Remotion 3D 30s
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
-
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Render Video MP4
-        run: npx remotion render src/index.ts MainVideo out/video.mp4 --codec=h264
-
-      - name: Upload Video Artifact
-        uses: actions/upload-artifact@v4
+      - run: npm install
+      - run: npx remotion render src/index.ts MainVideo out/video.mp4 --codec=h264 --gl=swangle
+      - uses: actions/upload-artifact@v4
         with:
           name: hasil-render-mp4
           path: out/video.mp4
