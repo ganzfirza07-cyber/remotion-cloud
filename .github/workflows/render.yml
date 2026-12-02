@@ -18,7 +18,7 @@ jobs:
       - run: npm install --legacy-peer-deps
       - run: node make-sfx.cjs && python3 build-audio.py
       - run: ffmpeg -y -i public/voice.mp3 -i public/sfx.wav -filter_complex "[0:a]volume=1.45[v];[1:a]volume=0.45[b];[v][b]amix=inputs=2:duration=longest[a]" -map "[a]" -c:a libmp3lame -q:a 2 public/final-mix.mp3
-      - run: npx remotion render src/index.ts MainVideo out/tarkam-mu-vs-yakult.mp4 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=4
+      - run: npx remotion render src/index.ts MainVideo out/tarkam-mu-vs-yakult.mp4 --codec=h264 --pixel-format=yuv420p --x264-preset=veryfast --gl=swangle --concurrency=4 && ffmpeg -y -i out/tarkam-mu-vs-yakult.mp4 -c:v libx264 -profile:v main -level 4.0 -pix_fmt yuv420p -movflags +faststart -crf 20 -preset veryfast -c:a copy out/tarkam-fixed.mp4 && mv out/tarkam-fixed.mp4 out/tarkam-mu-vs-yakult.mp4
       - name: Upload to GitHub Release (Anti 503 Limit)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
